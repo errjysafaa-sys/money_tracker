@@ -31,9 +31,43 @@
                 <p id="expense">0dh</p>
 
             </div>
-            
+
+        </section>
+
+        <section>
+            <h2>Ajouter une Transaction </h2>
+            <form id="transactionForm">
+                <input type="text" id="description" placeholder=" Description" required>
+
+        <input type="number" id="amount" placeholder="Montant" min="0.01" required >
+
+        <select  id="type">
+            <option value="income">Revenu</option>
+            <option value="expense">Dépense</option>
+        </select>
+
+             <select id="category" required>
+                    <option value="Alimentation">Alimentation</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Logement">Logement</option>
+                    <option value="Santé">Santé</option>
+                    <option value="Salaire">Salaire</option>
+                    <option value="Loisirs">Loisirs</option>
+                </select>
+
+                <input type="date" id="date" required>
+                <button type="submit">Ajouter</button>
+            </form>
+        </section>
+        <section class="transactions">
+            <h2>Mes transactions</h2>
+
+            <div id="transactionList">
+                <p class="empty">Aucune transaction.</p>
+            </div>
         </section>
     </main>
+
 
 </body>
 
