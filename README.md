@@ -1,113 +1,182 @@
-# Money Tracker — Gestion des finances personnelles
+# 💰 MONEY TRACKER
 
-## Présentation du projet
+## 📌 Présentation du projet
 
-Money Tracker est une application de gestion des finances personnelles qui permet à l'utilisateur de suivre ses revenus et ses dépenses.
+**Money Tracker** est une application web de gestion des finances personnelles. Elle permet aux utilisateurs de suivre leurs revenus et leurs dépenses, d'organiser leurs transactions et de consulter leur situation financière.
 
-L'objectif est de faciliter la gestion du budget personnel grâce à l'enregistrement, la consultation et l'analyse des transactions financières.
+Le projet est développé avec HTML, CSS, JavaScript, PHP et MySQL.
 
-## Objectifs
+## 🎯 Objectifs
 
-- Enregistrer les revenus et les dépenses.
-- Consulter les transactions.
-- Rechercher des transactions selon différents critères.
-- Trier les transactions par date ou par montant.
-- Calculer les statistiques financières.
+- Gérer les revenus et les dépenses.
+- Ajouter, afficher et supprimer des transactions.
+- Organiser les transactions par catégories.
+- Calculer le total des revenus et des dépenses.
 - Consulter le solde disponible.
+- Sécuriser l'accès aux données de chaque utilisateur.
 
-## Technologies utilisées
+## 🛠️ Technologies utilisées
 
-- **HTML5** : structure de l'application.
-- **CSS3** : mise en forme et design.
-- **JavaScript (ES6)** : gestion des interactions.
-- **LocalStorage** : stockage des données côté navigateur dans la version frontend.
-- **MySQL** : création et gestion de la base de données.
-- **SQL** : manipulation et interrogation des données.
+| Technologie | Utilisation |
+|---|---|
+| HTML5 | Structure des pages |
+| CSS3 | Mise en forme |
+| JavaScript | Interactions dynamiques |
+| PHP | Traitement côté serveur |
+| PDO | Connexion à la base de données |
+| MySQL | Stockage des données |
+| XAMPP | Environnement local |
 
-## Structure de la base de données
+## ⚙️ Fonctionnalités
 
-Nom de la base de données : `money_tracker`
+### 1. Authentification
+- Inscription des utilisateurs.
+- Connexion et déconnexion.
+- Hashage des mots de passe avec `password_hash()`.
+- Vérification des mots de passe avec `password_verify()`.
+- Gestion des sessions PHP.
 
-La base de données contient deux tables principales :
+### 2. Gestion des transactions
+- Ajouter une transaction.
+- Définir une description, un montant et une date.
+- Choisir le type : revenu ou dépense.
+- Afficher les transactions.
+- Supprimer une transaction.
 
-### 1. Table `categories`
+### 3. Gestion des catégories
+- Saisir librement le nom d'une catégorie.
+- Ajouter automatiquement la catégorie à la base de données.
+- Associer chaque catégorie à un type : revenu ou dépense.
+- Relier les transactions à leurs catégories grâce à `category_id`.
 
-| Champ | Type | Description |
-|---|---|---|
-| id | INT | Clé primaire, auto-incrémentée |
-| name | VARCHAR(100) | Nom de la catégorie, obligatoire et unique |
-| description | TEXT | Description facultative |
+### 4. Suivi financier
+- Calculer le total des revenus.
+- Calculer le total des dépenses.
+- Calculer le solde disponible.
 
-### 2. Table `transactions`
+## 🗄️ Structure de la base de données
 
-| Champ | Type | Description |
-|---|---|---|
-| id | INT | Clé primaire, auto-incrémentée |
-| amount | DECIMAL(10,2) | Montant de la transaction |
-| description | TEXT | Description de la transaction |
-| type | ENUM | income ou expense |
-| transaction_date | DATE | Date de la transaction |
-| category_id | INT | Clé étrangère vers categories |
+La base de données utilisée est `money_tracker`.
 
-## Fonctionnalités SQL
+### Table : users
 
-### Gestion des données
-- Création des tables.
-- Insertion des catégories et des transactions.
-- Modification d'une transaction avec `UPDATE`.
-- Suppression d'une transaction avec `DELETE`.
+Stocke les informations des utilisateurs.
 
-### Recherche et consultation
-- Afficher toutes les transactions.
-- Afficher les revenus (`income`).
-- Afficher les dépenses (`expense`).
-- Rechercher les transactions dont le montant dépasse 500 DH.
-- Rechercher les transactions entre deux dates.
-- Rechercher les transactions par catégorie.
-- Rechercher une transaction par mot-clé dans sa description.
+- `id`
+- `name`
+- `email`
+- `password`
 
-### Tri des données
-- Trier les transactions par date.
-- Trier les transactions par montant.
-- Afficher les 5 transactions ayant les montants les plus élevés.
-- Afficher les 10 transactions les plus récentes.
+### Table : categories
 
-### Statistiques financières
-- Total des revenus.
-- Total des dépenses.
-- Solde : revenus - dépenses.
-- Nombre total de transactions.
-- Moyenne des dépenses.
-- Dépense la plus élevée.
-- Dépense la plus faible.
-- Total des dépenses par mois.
-- Total des revenus par mois.
+Stocke les catégories créées par les utilisateurs.
 
-## Installation et exécution
+- `category_id`
+- `name`
+- `type`
+- `id` (identifiant de l'utilisateur)
 
-1. Installer MySQL et Visual Studio Code.
-2. Installer l'extension SQLTools ainsi que son driver MySQL.
-3. Créer une connexion MySQL avec les informations de connexion locales.
-4. Créer la base de données `money_tracker`.
-5. Ouvrir le fichier `database.sql` dans Visual Studio Code.
-6. Exécuter les requêtes SQL pour créer les tables et manipuler les données.
+### Table : transactions
 
-## Organisation du projet
+Stocke les opérations financières.
+
+- `id`
+- `description`
+- `amount`
+- `date`
+- `type`
+- `id` (identifiant de l'utilisateur)
+- `category_id`
+
+## 📂 Structure du projet
 
 ```text
-Money-Tracker/
+Money_Tracker/
 │
-├── index.html
-├── style.css
+├── connexionBD.php
+├── inscription.php
+├── login.php
+├── form.php
+├── ajouter.php
+├── afficher.php
+├── supprimer.php
+├── money.html
 ├── script.js
-├── database.sql
+├── style.css
 └── README.md
 ```
 
-## Remarque
+## 🚀 Installation et lancement
 
-La version frontend utilise actuellement LocalStorage pour gérer les données dans le navigateur. La base MySQL est préparée et manipulée séparément avec SQL. Une connexion réelle entre l'interface et MySQL nécessitera une couche backend.
+### 1. Prérequis
 
-## Conclusion
+- Installer XAMPP.
+- Démarrer Apache et MySQL.
+- Installer Visual Studio Code.
+- Disposer de PHP et MySQL.
 
-Ce projet permet de mettre en pratique les bases du développement web et de la gestion des bases de données relationnelles, notamment la création des tables, les relations entre les données, les requêtes SQL et le calcul des statistiques financières.
+### 2. Récupérer le projet
+
+```bash
+git clone https://github.com/errjysafaa-sys/Money_Tracker.git
+```
+
+### 3. Installer le projet
+
+Placer le dossier `Money_Tracker` dans :
+
+```text
+C:\xampp\htdocs\
+```
+
+### 4. Créer la base de données
+
+Ouvrir phpMyAdmin :
+
+```text
+http://localhost/phpmyadmin
+```
+
+Créer une base de données nommée :
+
+```sql
+money_tracker
+```
+
+Créer les tables `users`, `categories` et `transactions` selon la structure SQL du projet.
+
+### 5. Configurer la connexion PDO
+
+Dans `connexionBD.php`, configurer les informations de connexion :
+
+```php
+$host = "localhost";
+$dbname = "money_tracker";
+$user = "root";
+$password = "";
+```
+
+Adapter le mot de passe selon ta configuration MySQL.
+
+### 6. Lancer le projet
+
+Ouvrir le navigateur et accéder à :
+
+```text
+http://localhost/Money_Tracker/
+```
+
+## 🔐 Sécurité
+
+- Utilisation de PDO et des requêtes préparées.
+- Hashage des mots de passe.
+- Vérification des sessions utilisateur.
+- Protection des données personnelles.
+- Vérification des données envoyées par les formulaires.
+
+## 👩‍💻 Réalisation
+
+Projet individuel réalisé dans le cadre de la formation en développement informatique à YouCode.
+
+**Auteur : Safaa**
+
